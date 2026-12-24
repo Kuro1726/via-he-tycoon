@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vỉa Hè Tycoon</title>
+<meta name="claude:search" content="Game idle tycoon tiếng Việt về bán hàng ăn vỉa hè, kiểu AdVenture Capitalist. Người chơi mở quán trà đá, bánh mì, cà phê, phở, chè, bún chả, bia hơi, lẩu, thuê nhân viên, chạm mời khách, dọn ghế khi xe trật tự tới rồi chuyển sang phố mới. Hình vẽ hoạt họa một con phố nhà ống có ngày đêm, mưa nắng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Lobster&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="Con phố">
+    <canvas id="street" aria-label="Phố hàng ăn. Phím trái, phải để đi dọc phố, phím cách để mời khách."></canvas>
+    <header>
+      <div id="purse"><strong id="cash">0K</strong><span id="rate"></span></div>
+      <div id="place"><span id="city"></span><button id="gear" aria-label="Cài đặt"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.8"/><circle cx="8" cy="17" r="2.8"/></svg></button></div>
+    </header>
+    <div id="buffs"></div>
+    <div id="alert" role="status"></div>
+    <div id="meter"><span id="meterText">Mời khách để phố đông vui</span><i id="meterFill"></i></div>
+  </section>
+  <section id="panel">
+    <div id="mission"><p id="misText"></p><i id="misBar"><b id="misFill"></b></i><button id="misBtn"></button></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="shops">Quán</button>
+      <button role="tab" data-tab="ups">Bí kíp<em id="upDot"></em></button>
+      <button role="tab" data-tab="move">Phố mới<em id="moveDot"></em></button>
+    </nav>
+    <div id="shops" class="tab">
+      <div id="modes" role="group" aria-label="Số cấp mỗi lần mua"><button data-m="1">×1</button><button data-m="10">×10</button><button data-m="mile">Tới mốc</button><button data-m="max">Tối đa</button></div>
+      <div id="cards"></div>
+    </div>
+    <div id="ups" class="tab" hidden></div>
+    <div id="move" class="tab" hidden></div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
